@@ -2,7 +2,7 @@
 
 All notable changes to `pipe/session`.
 
-## Unreleased (planned 0.3.0)
+## v0.3.0 — 2026-12-02
 
 ### Breaking
 - Public properties `$name` and `$lifetime` are private; configure through the constructor, `name()`, `lifetime()`, `cookie()`.
