@@ -10,7 +10,7 @@ function http_get(string $case, array $cookies = [], array $server = []): array
 
     if ($base === null) {
         $port = random_int(20000, 40000);
-        $cmd = [PHP_BINARY, '-S', "127.0.0.1:$port", __DIR__ . '/fixtures/server.php'];
+        $cmd = [PHP_BINARY, '-d', 'output_buffering=0', '-S', "127.0.0.1:$port", __DIR__ . '/fixtures/server.php'];
         $proc = proc_open($cmd, [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
         register_shutdown_function(fn () => proc_terminate($proc));
         set_error_handler(fn () => true); // connection refused while the server boots
